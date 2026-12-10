@@ -1,0 +1,14 @@
+VOZ DA GRAÇA — PUBLICAÇÃO GRATUITA NO PYTHONANYWHERE
+1. Crie uma conta Beginner gratuita em https://www.pythonanywhere.com/pricing/
+2. Na aba Files, faça upload do ZIP Voz_da_Graca_Hospedagem_Gratis.zip na pasta inicial /home/SEU_USUARIO.
+3. Abra Consoles > Bash, execute:
+   mkdir -p ~/voz-da-graca
+   unzip -o ~/Voz_da_Graca_Hospedagem_Gratis.zip -d ~/voz-da-graca
+4. Na aba Web, clique Add a new web app > Next > Manual configuration e escolha Python 3.10 ou superior.
+5. Na seção Code, clique no link WSGI configuration file, apague seu conteúdo e cole o conteúdo de CONFIG_WSGI.txt. Salve.
+6. Na aba Web, clique Reload. Abra o domínio exibido na página, usando https://. Se disponível, habilite Force HTTPS.
+7. Teste o cadastro e edição em dois dispositivos distintos antes de divulgar o endereço. O banco SQLite é criado automaticamente em ~/voz-da-graca/data/.
+8. Renove o aplicativo gratuito na aba Web antes do vencimento mensal. Mantenha backups periódicos. Para criar uma cópia consistente do banco no Bash:
+   python -c "import sqlite3,pathlib; p=pathlib.Path.home()/'voz-da-graca'/'data'/'voz-da-graca.sqlite3'; s=sqlite3.connect(p); d=sqlite3.connect(str(pathlib.Path.home()/'voz-da-graca-backup.sqlite3')); s.backup(d); d.close(); s.close()"
+   Baixe voz-da-graca-backup.sqlite3 pela aba Files. Não divulgue esse arquivo.
+O projeto é público e não tem autenticação; qualquer pessoa com o endereço pode publicar e editar, sem verificação de nome. Não cadastre informações privadas. A hospedagem não foi executada nem validada externamente; a adaptação WSGI foi testada localmente.
